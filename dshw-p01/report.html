@@ -1,251 +1,34 @@
-<!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset="UTF-8">
-            <title>&#x5206;&#x6790;&#x62a5;&#x544a;</title>
-            <style>
-/* From extension vscode.github */
-/*---------------------------------------------------------------------------------------------
- *  Copyright (c) Microsoft Corporation. All rights reserved.
- *  Licensed under the MIT License. See License.txt in the project root for license information.
- *--------------------------------------------------------------------------------------------*/
+<!DOCTYPE html><html><head>
+      <title>report</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.38/dist/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
 
-.vscode-dark img[src$=\#gh-light-mode-only],
-.vscode-light img[src$=\#gh-dark-mode-only],
-.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
-.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
-	display: none;
-}
-
-/* From extension marp-team.marp-vscode */
-#__marp-vscode {
-  all: revert;
-}
-
-/* Override VS Code default CSS rules reverting to initial
-   https://github.com/microsoft/vscode/blob/master/src/vs/workbench/contrib/webview/browser/pre/main.js#L53 */
-html:has(body.marp-vscode) {
-  padding: 0;
-}
-
-body.marp-vscode {
-  padding: 0;
-}
-
-body.marp-vscode img {
-  max-width: unset;
-  max-height: unset;
-}
-
-body.marp-vscode a,
-body.marp-vscode a:hover,
-body.marp-vscode code {
-  color: unset;
-}
-
-body.marp-vscode blockquote {
-  background: unset;
-  border-color: unset;
-}
-
-@media screen {
-  body.marp-vscode {
-    overflow-y: scroll;
-
-    /* stylelint-disable-next-line selector-class-pattern */
-    &.showEditorSelection {
-      --marp-vscode-highlight-color: rgb(255 255 255 / 40%);
-
-      &.vscode-light {
-        --marp-vscode-highlight-color: rgb(0 0 0 / 15%);
-      }
-
-      &.vscode-high-contrast {
-        --marp-vscode-highlight-color: rgb(255 160 0 / 70%);
-      }
-    }
-  }
-
-  #__marp-vscode [data-marp-vscode-slide-wrapper] {
-    margin: 20px;
-    position: relative;
-
-    &.code-active-line,
-    &:has(.code-active-line) {
-      &::before {
-        position: absolute;
-        content: '';
-        inset: -7px;
-        border: 3px solid var(--marp-vscode-highlight-color, transparent);
-        pointer-events: none;
-      }
-    }
-  }
-
-  #__marp-vscode svg[data-marpit-svg] {
-    box-shadow: 0 5px 10px rgb(0 0 0 / 25%);
-    display: block;
-    margin: 0;
-  }
-
-  /* Based on https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
-  #code-csp-warning {
-    background-color: #444;
-    box-shadow: 1px 1px 1px rgb(0 0 0 / 25%);
-    color: white;
-    cursor: pointer;
-    font-family: sans-serif;
-    font-size: 12px;
-    line-height: 22px;
-    margin: 16px;
-    padding: 6px;
-    position: fixed;
-    right: 0;
-    text-align: center;
-    top: 0;
-    overflow-wrap: break-word;
-  }
-
-  #code-csp-warning:hover {
-    text-decoration: none;
-    background-color: #007acc;
-    box-shadow: 2px 2px 2px rgb(0 0 0 / 25%);
-  }
-}
-
-@media print {
-  body.marp-vscode #code-csp-warning {
-    display: none;
-  }
-}
-
-</style>
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
-<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
-<style>
-            body {
-                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
-                font-size: 14px;
-                line-height: 1.6;
-            }
-        </style>
-        <style>
-.task-list-item {
-    list-style-type: none;
-}
-
-.task-list-item-checkbox {
-    margin-left: -20px;
-    vertical-align: middle;
-    pointer-events: none;
-}
-</style>
-<style>
-:root {
-  --color-note: #0969da;
-  --color-tip: #1a7f37;
-  --color-warning: #9a6700;
-  --color-severe: #bc4c00;
-  --color-caution: #d1242f;
-  --color-important: #8250df;
-}
-
-</style>
-<style>
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-note: #2f81f7;
-    --color-tip: #3fb950;
-    --color-warning: #d29922;
-    --color-severe: #db6d28;
-    --color-caution: #f85149;
-    --color-important: #a371f7;
-  }
-}
-
-</style>
-<style>
-.markdown-alert {
-  padding: 0.5rem 1rem;
-  margin-bottom: 16px;
-  color: inherit;
-  border-left: .25em solid #888;
-}
-
-.markdown-alert>:first-child {
-  margin-top: 0
-}
-
-.markdown-alert>:last-child {
-  margin-bottom: 0
-}
-
-.markdown-alert .markdown-alert-title {
-  display: flex;
-  font-weight: 500;
-  align-items: center;
-  line-height: 1
-}
-
-.markdown-alert .markdown-alert-title .octicon {
-  margin-right: 0.5rem;
-  display: inline-block;
-  overflow: visible !important;
-  vertical-align: text-bottom;
-  fill: currentColor;
-}
-
-.markdown-alert.markdown-alert-note {
-  border-left-color: var(--color-note);
-}
-
-.markdown-alert.markdown-alert-note .markdown-alert-title {
-  color: var(--color-note);
-}
-
-.markdown-alert.markdown-alert-important {
-  border-left-color: var(--color-important);
-}
-
-.markdown-alert.markdown-alert-important .markdown-alert-title {
-  color: var(--color-important);
-}
-
-.markdown-alert.markdown-alert-warning {
-  border-left-color: var(--color-warning);
-}
-
-.markdown-alert.markdown-alert-warning .markdown-alert-title {
-  color: var(--color-warning);
-}
-
-.markdown-alert.markdown-alert-tip {
-  border-left-color: var(--color-tip);
-}
-
-.markdown-alert.markdown-alert-tip .markdown-alert-title {
-  color: var(--color-tip);
-}
-
-.markdown-alert.markdown-alert-caution {
-  border-left-color: var(--color-caution);
-}
-
-.markdown-alert.markdown-alert-caution .markdown-alert-title {
-  color: var(--color-caution);
-}
-
-</style>
-        
-        </head>
-        <body class="vscode-body vscode-light">
-            <h1 id="分析报告">分析报告</h1>
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="分析报告">分析报告 </h1>
 <hr>
-<h2 id="一数据说明">一、数据说明</h2>
-<h3 id="11-样本选取">1.1 样本选取</h3>
-<h4 id="111-个股">1.1.1 个股</h4>
+<h2 id="一-数据说明">一、数据说明 </h2>
+<h3 id="11-样本选取">1.1 样本选取 </h3>
+<h4 id="111-个股">1.1.1 个股 </h4>
 <p>本文所选10只股票分别为：工商银行、招商银行、上汽集团、比亚迪、万科A、保利发展、贵州茅台、中国石油、中国联通和顺丰控股，共覆盖了银行、汽车、房地产、白酒、能源、通讯和物流共7个行业。数据覆盖 2020 年 1 月 1 日至 2026 年 4 月 5 日，频率为日度，数据来源为baostock。</p>
 <ul>
 <li><strong>工商银行</strong>：国内规模最大的国有商业银行，A股银行板块权重龙头，是A股市场最具代表性的防御性蓝筹股之一。</li>
@@ -259,79 +42,79 @@ body.marp-vscode blockquote {
 <li><strong>中国联通</strong>：国内三大通信运营商之一，通信板块核心权重股，国企龙头。</li>
 <li><strong>顺丰控股</strong>：国内快递物流行业绝对龙头，A股物流板块核心标杆。</li>
 </ul>
-<h4 id="112-市场指数">1.1.2 市场指数</h4>
+<h4 id="112-市场指数">1.1.2 市场指数 </h4>
 <p>本文所选2个市场指数分别为沪深 300 指数和中证 500 指数，数据覆盖 2020 年 1 月 1 日至 2026 年 4 月 5 日，频率为日度，数据来源为baostock。</p>
 <ul>
 <li><strong>沪深 300</strong>：A股大盘蓝筹核心指数，由沪深两市市值最大、流动性最好的300只股票组成，是A股市场最具代表性的<strong>大盘宽基指数</strong>。</li>
 <li><strong>中证 500</strong>：A股中小盘成长核心指数，由沪深两市市值排名301-800的500只中小盘股票组成，是A股<strong>中小盘宽基指数</strong>的标杆。</li>
 </ul>
-<h4 id="113-宏观经济指标">1.1.3 宏观经济指标</h4>
+<h4 id="113-宏观经济指标">1.1.3 宏观经济指标 </h4>
 <p>本文所选2个宏观经济指标分别为 CPI 同比增速 和 M2 同比增速，数据覆盖 2020 年 1 月 1 日至 2026 年 4 月 5 日，频率为月度，数据来源为akshare。</p>
 <ul>
 <li><strong>CPI 同比增速</strong>：
 <ul>
-<li><strong>反映通货膨胀水平</strong>
+<li><strong>反映通货膨胀水平</strong><br>
 CPI 是衡量居民消费价格变动的核心指标，其同比增速直接体现<strong>通胀压力</strong>，是影响无风险利率、市场折现率和股票估值的关键变量。</li>
-<li><strong>影响央行货币政策</strong>
+<li><strong>影响央行货币政策</strong><br>
 通胀高低直接决定利率走向，而利率又会显著影响股市估值与资金成本，因此 CPI 是解释市场系统性风险不可或缺的变量。</li>
-<li><strong>与企业盈利密切相关</strong>
+<li><strong>与企业盈利密切相关</strong><br>
 通胀上升会影响企业成本、定价能力和实际收益，进而改变个股预期收益率，对 CAPM 中的风险与收益关系具有重要解释作用。</li>
-<li><strong>数据稳定、可得性强</strong>
+<li><strong>数据稳定、可得性强</strong><br>
 CPI 月度发布、时间序列长、缺失值少，适合与股票月度/日度收益率匹配，便于实证分析。</li>
 </ul>
 </li>
 <li><strong>M2 同比增速</strong>：
 <ul>
-<li><strong>衡量市场流动性松紧</strong>
+<li><strong>衡量市场流动性松紧</strong><br>
 M2 是广义货币供应量，代表全社会资金总量。M2 增速直接反映<strong>市场流动性充裕程度</strong>，是驱动 A 股整体涨跌的核心宏观因素。</li>
-<li><strong>影响市场整体风险偏好</strong>
+<li><strong>影响市场整体风险偏好</strong><br>
 流动性宽松通常推升资产价格、降低市场波动；流动性收紧则容易引发市场调整。因此 M2 能很好解释市场系统性风险（β）的变化。</li>
-<li><strong>与宏观经济周期高度相关</strong>
+<li><strong>与宏观经济周期高度相关</strong><br>
 M2 增速变化领先于经济景气度，可反映经济扩张或收缩趋势，有助于解释不同周期下个股收益差异。</li>
-<li><strong>数据规范、适合回归分析</strong>
+<li><strong>数据规范、适合回归分析</strong><br>
 M2 为官方月度数据，时间序列连续稳定，适合加入多因素模型或作为控制变量，提升 CAPM 回归结果的可靠性。</li>
 </ul>
 </li>
 </ul>
-<h4 id="114-财务指标">1.1.4 财务指标</h4>
+<h4 id="114-财务指标">1.1.4 财务指标 </h4>
 <p>本文所选3个财务指标分别为 ROE 、净利润率和资产负债率，数据覆盖 2020 年 1 月 1 日至 2026 年 4 月 5 日，频率为年度，数据来源为baostock。</p>
 <ul>
 <li><strong>ROE</strong>：
 <ul>
-<li><strong>综合反映股东回报能力</strong>
+<li><strong>综合反映股东回报能力</strong><br>
 ROE 是企业为股东创造收益的核心指标，直接体现公司运用自有资本的效率，是价值投资与基本面研究中最具代表性的指标。</li>
-<li><strong>与股票长期收益高度相关</strong>
+<li><strong>与股票长期收益高度相关</strong><br>
 学术与市场实证均表明，ROE 持续稳定的公司往往具备更强的超额收益能力，与 CAPM 模型中的 α 收益密切相关。</li>
-<li><strong>兼顾盈利与运营效率</strong>
+<li><strong>兼顾盈利与运营效率</strong><br>
 ROE 能综合反映企业盈利、运营与杠杆水平，适合作为整体盈利能力的代表。</li>
-<li><strong>数据通用性强、可比性高</strong>
+<li><strong>数据通用性强、可比性高</strong><br>
 各行业均适用，便于在银行、地产、消费、汽车等不同行业个股之间进行对比。</li>
 </ul>
 </li>
 <li><strong>净利润率</strong>：
 <ul>
-<li><strong>衡量企业核心盈利质量</strong>
+<li><strong>衡量企业核心盈利质量</strong><br>
 净利润率反映每单位收入中最终能转化为净利润的比例，直接体现公司的<strong>成本控制能力、定价权与盈利纯度</strong>。</li>
-<li><strong>区分行业竞争格局差异</strong>
+<li><strong>区分行业竞争格局差异</strong><br>
 高净利润率通常代表行业壁垒高、品牌力强（如贵州茅台）；低净利润率则反映行业竞争激烈（如汽车、物流），有助于解释个股波动与风险特征。</li>
-<li><strong>辅助判断业绩真实性与稳定性</strong>
+<li><strong>辅助判断业绩真实性与稳定性</strong><br>
 稳定的净利润率说明企业经营稳健，波动大则意味着盈利脆弱，可用于解释个股系统性风险（β）的差异。</li>
 </ul>
 </li>
 <li><strong>资产负债率</strong>：
 <ul>
-<li><strong>衡量企业财务杠杆与风险水平</strong>
+<li><strong>衡量企业财务杠杆与风险水平</strong><br>
 资产负债率反映企业负债占总资产的比重，是衡量<strong>财务风险、偿债压力、经营稳健性</strong>的关键指标。</li>
-<li><strong>直接影响个股系统性风险 β</strong>
+<li><strong>直接影响个股系统性风险 β</strong><br>
 杠杆越高，企业对利率、经济周期越敏感，股价波动通常更大，β 系数更高，与 CAPM 风险逻辑高度契合。</li>
-<li><strong>行业特征差异明显</strong>
+<li><strong>行业特征差异明显</strong><br>
 银行、地产天然高杠杆，消费、科技相对低杠杆，使用该指标能合理区分不同行业的风险结构，使分析更贴合实际。</li>
-<li><strong>预警经营稳定性</strong>
+<li><strong>预警经营稳定性</strong><br>
 高负债企业在经济下行期更容易出现业绩下滑，可用于解释个股在市场下跌时期的风险表现。</li>
 </ul>
 </li>
 </ul>
-<h3 id="12-capm模型核心变量定义">1.2 CAPM模型核心变量定义</h3>
+<h3 id="12-capm模型核心变量定义">1.2 CAPM模型核心变量定义 </h3>
 <table>
 <thead>
 <tr>
@@ -371,21 +154,20 @@ ROE 能综合反映企业盈利、运营与杠杆水平，适合作为整体盈�
 </tbody>
 </table>
 <hr>
-<h2 id="二数据清洗">二、数据清洗</h2>
+<h2 id="二-数据清洗">二、数据清洗 </h2>
 <p>清洗项目包括：缺失值检测、缺失值处理、日期格式统一、数据类型检查、重复值处理和离群值标注。</p>
 <ul>
 <li>缺失值检测。以万科 A（000002）股票为例,由表可知并无缺失值，且经测试，所下载的10只股票均无缺失值。原因是在下载时使用的日期已去除节假日及周末。</li>
 </ul>
-<pre><code># 1. 缺失值检测
+<pre data-role="codeBlock" data-info="" class="language-text"><code># 1. 缺失值检测
     # ======================
     missing = pd.DataFrame({
-        &quot;列名&quot;: df.columns,
-        &quot;缺失数量&quot;: df.isna().sum().values,
-        &quot;缺失比例(%)&quot;: round(df.isna().mean().values * 100, 4)
+        "列名": df.columns,
+        "缺失数量": df.isna().sum().values,
+        "缺失比例(%)": round(df.isna().mean().values * 100, 4)
     })
-    missing.to_csv(report_path, index=False, encoding=&quot;utf-8-sig&quot;)
-</code></pre>
-<table>
+    missing.to_csv(report_path, index=False, encoding="utf-8-sig")
+</code></pre><table>
 <thead>
 <tr>
 <th style="text-align:left">列名</th>
@@ -431,8 +213,8 @@ ROE 能综合反映企业盈利、运营与杠杆水平，适合作为整体盈�
 </tr>
 </tbody>
 </table>
-<pre><code> # 要求3：日期格式统一（datetime64 + 索引）
-    df[date_col] = pd.to_datetime(df[date_col], errors=&quot;coerce&quot;)
+<pre data-role="codeBlock" data-info="" class="language-text"><code> # 要求3：日期格式统一（datetime64 + 索引）
+    df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
     # 删除无效日期行
     df = df.dropna(subset=[date_col])
     # 设为索引并排序
@@ -442,7 +224,7 @@ ROE 能综合反映企业盈利、运营与杠杆水平，适合作为整体盈�
     # 要求4：数据类型检查（数值型校验+转换）
     for col in price_cols + [volume_col]:
         if not pd.api.types.is_numeric_dtype(df[col]):
-            df[col] = pd.to_numeric(df[col], errors=&quot;coerce&quot;)
+            df[col] = pd.to_numeric(df[col], errors="coerce")
             # 补全转换后产生的缺失值
             if col in price_cols:
                 df[col] = df[col].ffill()
@@ -452,16 +234,15 @@ ROE 能综合反映企业盈利、运营与杠杆水平，适合作为整体盈�
     
     # 要求5：重复值处理（检测+删除+记录）
     duplicate_count = df.duplicated().sum()
-    df = df.drop_duplicates(keep=&quot;first&quot;)
+    df = df.drop_duplicates(keep="first")
 
     # 要求6：离群值标注（±20%涨跌幅）
-    df[&quot;daily_return&quot;] = df[&quot;close&quot;].pct_change()
-    df[&quot;is_extreme&quot;] = (df[&quot;daily_return&quot;] &gt; 0.2) | (df[&quot;daily_return&quot;] &lt; -0.2)
-    extreme_count = df[&quot;is_extreme&quot;].sum()
+    df["daily_return"] = df["close"].pct_change()
+    df["is_extreme"] = (df["daily_return"] &gt; 0.2) | (df["daily_return"] &lt; -0.2)
+    extreme_count = df["is_extreme"].sum()
 
 
-</code></pre>
-<p>以万科A（000002）为例，以下是部分离群值标注结果。</p>
+</code></pre><p>以万科A（000002）为例，以下是部分离群值标注结果。</p>
 <table>
 <thead>
 <tr>
@@ -625,10 +406,10 @@ ROE 能综合反映企业盈利、运营与杠杆水平，适合作为整体盈�
 </tr>
 </tbody>
 </table>
-<h2 id="三描述性统计">三、描述性统计</h2>
-<h3 id="31-统计指标展示">3.1 统计指标展示</h3>
+<h2 id="三-描述性统计">三、描述性统计 </h2>
+<h3 id="31-统计指标展示">3.1 统计指标展示 </h3>
 <p>在本节中共展示了10只股票的均值、波动率、偏度、峰度和最大回撤的各类指标，描述性统计结果展示如下：</p>
-<pre><code># 计算各项描述性统计指标
+<pre data-role="codeBlock" data-info="" class="language-text"><code># 计算各项描述性统计指标
 # 1 年化均值 (日均值 × 252)
 annual_mean = ret_daily.mean() * 252
 
@@ -655,8 +436,7 @@ def calc_max_drawdown(series):
 
 max_drawdown = ret_daily.apply(calc_max_drawdown)
 
-</code></pre>
-<table>
+</code></pre><table>
 <thead>
 <tr>
 <th style="text-align:left">股票代码</th>
@@ -750,27 +530,26 @@ max_drawdown = ret_daily.apply(calc_max_drawdown)
 </tr>
 </tbody>
 </table>
-<h3 id="32-统计结论">3.2 统计结论</h3>
+<h3 id="32-统计结论">3.2 统计结论 </h3>
 <p>依据上述描述性统计结果，我们可以得出以下结论。</p>
 <ul>
 <li>年化均值：年化均值体现的是年化收益分布，其中正收益标的有顺丰控股 (002352)、比亚迪 (002594)、招商银行 (600036)、贵州茅台 (600519)、工商银行 (601398)、中国石油 (601857)，其中 <strong>比亚迪 (0.12)、中国石油 (0.1236)</strong> 年化收益最高；负收益标的有万科 A (000002)、保利发展 (600048)、上汽集团 (600104)、中国联通 (600050)，其中 <strong>万科 A (-0.3569)、保利发展 (-0.1802)</strong> 两只地产股收益最差，大幅跑输市场。</li>
 <li>年化波动率和最大回撤：年化波动率和最大回撤都体现了该股票的风险表现。其中，高波动标的有比亚迪 (0.6262)、两只地产股 (0.3657/0.3633)，属于典型高风险、高弹性标的；低波动标的有工商银行 (0.1709)、贵州茅台 (0.2772)、招商银行 (0.2814)，属于低风险、稳收益标的。</li>
 <li>偏度和峰度：偏度和峰度体现了标的的分布特征，绝大多数标的符合正态分布，仅比亚迪存在极端异常。从偏度角度来看，除比亚迪 (-14.5209)、工商银行 (-0.0304) 外，其余标的偏度均为正，说明绝大多数股票收益率右偏，存在正向超额收益的概率更高；从峰度角度来看，除比亚迪 (410.4489)、工商银行 (6.8032)、中国联通 (7.4463) 外，其余标的峰度在 3-5 之间，符合金融数据的尖峰厚尾特征。总的来说，比亚迪的偏度 (-14.52)、峰度 (410.45) 严重偏离正常范围，说明其收益率分布存在极端负尾，受极端行情（如 2020 年疫情、行业政策）影响极大，是典型的高波动成长股特征。</li>
 </ul>
-<h3 id="33-可视化">3.3 可视化</h3>
-<pre><code>#归一化收盘价走势图
-plt.plot(norm_hs300.index, norm_hs300[&quot;hs300&quot;],
-         color=&quot;#999999&quot;, linewidth=2.8, alpha=0.9, label=&quot;沪深300&quot;)
+<h3 id="33-可视化">3.3 可视化 </h3>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>#归一化收盘价走势图
+plt.plot(norm_hs300.index, norm_hs300["hs300"],
+         color="#999999", linewidth=2.8, alpha=0.9, label="沪深300")
 
 for industry, codes in industry_groups.items():
     for code in codes:
-        stock_name = stock_info[code][&quot;name&quot;]
+        stock_name = stock_info[code]["name"]
         plt.plot(norm_close.index, norm_close[code],
                  color=color_map[industry], linewidth=1.3, alpha=0.9,
-                 label=f&quot;{stock_name}({industry})&quot;)
+                 label=f"{stock_name}({industry})")
 
-</code></pre>
-<p><img src="file:///d:\FinData\Proj_02\dshw-p01\output\fig1.png" alt="归一化收盘价走势图"></p>
+</code></pre><p><img src="./output/fig1.png" alt="归一化收盘价走势图"></p>
 <p>（1）<strong>极端强势标的</strong>：比亚迪（002594，新能源汽车）</p>
 <ul>
 <li>走势完全独立于市场，归一化收盘价最高突破 8，涨幅远超其他所有标的，是本次样本中绝对的收益冠军；</li>
@@ -787,7 +566,7 @@ for industry, codes in industry_groups.items():
 <li>走势与沪深 300 高度同步，波动小、回撤低，归一化收盘价稳定在 1 附近，跑赢市场、收益稳健；</li>
 <li>完全符合防御性行业特征，需求稳定、受宏观经济影响小。</li>
 </ul>
-<pre><code>#日收益率分布图
+<pre data-role="codeBlock" data-info="" class="language-text"><code>#日收益率分布图
 colors = plt.cm.Set3(np.linspace(0, 1, 10))
 
 fig, axes = plt.subplots(2, 5, figsize=(20, 8))
@@ -797,15 +576,14 @@ for i, code in enumerate(ret.columns):
     ax = axes[i]
     data = ret[code].dropna()
     
-    ax.hist(data, bins=30, density=True, alpha=0.7, color=colors[i], edgecolor=&quot;black&quot;)
+    ax.hist(data, bins=30, density=True, alpha=0.7, color=colors[i], edgecolor="black")
     
     # 正态分布曲线
     mu, std = stats.norm.fit(data)
     x = np.linspace(data.min(), data.max(), 100)
     ax.plot(x, stats.norm.pdf(x, mu, std), 'k', lw=2)
     
-</code></pre>
-<p><img src="file:///d:\FinData\Proj_02\dshw-p01\output\fig2.png" alt="日收益率分布图">
+</code></pre><p><img src="./output/fig2.png" alt="日收益率分布图"><br>
 （1）整体分布特征</p>
 <ul>
 <li>均值特征：所有股票的日收益率均值（μ）都无限趋近于 0（范围在−0.0014 到 0.0012 之间），完全符合股票日收益率均值近似为 0的金融市场基本规律；</li>
@@ -817,49 +595,46 @@ for i, code in enumerate(ret.columns):
 <li>高波动率代表：比亚迪 (0.0273)、万科 A (0.0230)、保利发展 (0.0229)、顺丰控股 (0.0204)、上汽集团 (0.0201)。其特征体现为：直方图分布更宽，尾部更长，说明日收益率波动大、风险高，完全对应其周期性 / 成长行业的属性（新能源、地产、物流、汽车制造）；</li>
 <li>低波动率代表：工商银行 (0.0108)、贵州茅台 (0.0175)、招商银行 (0.0177)、中国联通 (0.0183)、中国石油 (0.0186)。其特征体现在：直方图分布更窄，峰值更高，说明日收益率波动小、风险低，完全对应其防御性行业的属性（银行、白酒、通信、石油石化）；</li>
 </ul>
-<pre><code>#收益率相关系数热力图
+<pre data-role="codeBlock" data-info="" class="language-text"><code>#收益率相关系数热力图
 corr = ret[sorted_codes].corr()
 
 plt.figure(figsize=(12, 10))
-sns.heatmap(corr, annot=True, cmap=&quot;coolwarm&quot;, fmt=&quot;.2f&quot;, linewidths=0.5,
+sns.heatmap(corr, annot=True, cmap="coolwarm", fmt=".2f", linewidths=0.5,
             xticklabels=labels, yticklabels=labels)
 
-</code></pre>
-<p><img src="file:///d:\FinData\Proj_02\dshw-p01\output\fig3.png" alt="收益率相关系数热力图"></p>
+</code></pre><p><img src="./output/fig3.png" alt="收益率相关系数热力图"></p>
 <p>（1）同行业维度</p>
 <ul>
-<li>房地产板块（万科 A、保利发展）
+<li>房地产板块（万科 A、保利发展）<br>
 相关系数高达 0.81，是全样本相关性最高的组合；两只地产股同属房地产行业，受相同行业政策、宏观周期驱动，收益率走势高度同步，同行业内相关性极强。</li>
-<li>银行板块（招商银行、工商银行）
+<li>银行板块（招商银行、工商银行）<br>
 相关系数为 0.50，相关性显著；两只银行股同属银行板块，受相同货币政策、市场系统性风险驱动，走势高度同步，符合权重股特征。</li>
 </ul>
 <p>（2）跨行业维度</p>
 <ul>
 <li>跨行业企业相关性较低。如比亚迪与工商银行 (0.02)、比亚迪与房地产股 (0.11/0.08)；可见，成长股（比亚迪）与防御性权重股（银行）、下行行业（地产）相关性极低，走势几乎独立；</li>
 </ul>
-<pre><code>#宏观指标与股市关系
+<pre data-role="codeBlock" data-info="" class="language-text"><code>#宏观指标与股市关系
 sns.regplot(
-    x=&quot;cpi&quot;, 
-    y=&quot;ret&quot;, 
+    x="cpi", 
+    y="ret", 
     data=data, 
-    color=&quot;#2f7be3&quot;, 
-    line_kws={&quot;color&quot;: &quot;#e74c3c&quot;},
-    scatter_kws={&quot;alpha&quot;: 0.7}
+    color="#2f7be3", 
+    line_kws={"color": "#e74c3c"},
+    scatter_kws={"alpha": 0.7}
 )
-</code></pre>
-<p><img src="file:///d:\FinData\Proj_02\dshw-p01\output\capm_beta_plot.png" alt="宏观指标与股市关系"></p>
+</code></pre><p><img src="./output/fig4.png" alt="宏观指标与股市关系"></p>
 <ul>
 <li>相关系数 (r) = -0.0463：数值无限接近 0，说明两者之间几乎不存在线性相关关系；</li>
 <li>p 值 = 0.6976：远大于常用的显著性水平 0.05，说明相关系数在统计上显著不成立。</li>
 <li>结论：在本次样本区间内，CPI 同比增速的变化无法解释或预测沪深 300 的月度收益率走势。</li>
 </ul>
 <hr>
-<h2 id="四模型构建与回归分析">四、模型构建与回归分析</h2>
-<h3 id="41-capm模型公式">4.1 CAPM模型公式</h3>
-<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo stretchy="false">(</mo><msub><mi>R</mi><mi>m</mi></msub><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">R_i - R_f = \alpha + \beta (R_m - R_f) + \varepsilon
-</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span></p>
-<h3 id="42-回归结果">4.2 回归结果</h3>
-<pre><code>results = []
+<h2 id="四-模型构建与回归分析">四、模型构建与回归分析 </h2>
+<h3 id="41-capm模型公式">4.1 CAPM模型公式 </h3>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo stretchy="false">(</mo><msub><mi>R</mi><mi>m</mi></msub><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">R_i - R_f = \alpha + \beta (R_m - R_f) + \varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span></p>
+<h3 id="42-回归结果">4.2 回归结果 </h3>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>results = []
 for code in ret_stock.columns:
     # 被解释变量：个股超额收益率（Series）
     y = excess_stock[code]
@@ -869,9 +644,9 @@ for code in ret_stock.columns:
     model = sm.OLS(y, X).fit()
     
     # 提取关键指标
-    alpha = model.params[&quot;const&quot;]
+    alpha = model.params["const"]
     beta = model.params[excess_m.name]  # 用Series名，彻底解决列名问题
-    p_alpha = model.pvalues[&quot;const&quot;]
+    p_alpha = model.pvalues["const"]
     r2 = model.rsquared
     # 95%置信区间
     ci_beta = model.conf_int().loc[excess_m.name]
@@ -879,18 +654,17 @@ for code in ret_stock.columns:
     
     # 保存结果
     results.append({
-        &quot;股票代码&quot;: code,
-        &quot;股票名称&quot;: stock_info[code][&quot;name&quot;],
-        &quot;行业&quot;: stock_info[code][&quot;industry&quot;],
-        &quot;α&quot;: round(alpha, 6),
-        &quot;α_p值&quot;: round(p_alpha, 4),
-        &quot;β&quot;: round(beta, 4),
-        &quot;β_95%CI&quot;: f&quot;[{round(ci_low,4)}, {round(ci_high,4)}]&quot;,
-        &quot;R²&quot;: round(r2, 4)
+        "股票代码": code,
+        "股票名称": stock_info[code]["name"],
+        "行业": stock_info[code]["industry"],
+        "α": round(alpha, 6),
+        "α_p值": round(p_alpha, 4),
+        "β": round(beta, 4),
+        "β_95%CI": f"[{round(ci_low,4)}, {round(ci_high,4)}]",
+        "R²": round(r2, 4)
     })
 
-</code></pre>
-<p>回归结果如下：</p>
+</code></pre><p>回归结果如下：</p>
 <table>
 <thead>
 <tr>
@@ -996,7 +770,8 @@ for code in ret_stock.columns:
 </tr>
 </tbody>
 </table>
-<h3 id="43-结果解读">4.3 结果解读</h3>
+<p><img src="./output/capm_beta_plot.png" alt="CAPM回归结果"></p>
+<h3 id="43-结果解读">4.3 结果解读 </h3>
 <p>（1）超额收益 α 整体不显著</p>
 <ul>
 <li>绝大多数股票的 α p 值均大于 0.05，说明无法拒绝 α = 0 的原假设；</li>
@@ -1016,7 +791,7 @@ for code in ret_stock.columns:
 <li>比亚迪 R² 最低，说明其收益高度依赖行业景气、政策等非市场因素，与前面描述性统计的极端波动一致。</li>
 </ul>
 <hr>
-<h2 id="五结论">五、结论</h2>
+<h2 id="五-结论">五、结论 </h2>
 <p>（1）收益率分布符合金融典型特征：尖峰厚尾、均值近零。</p>
 <ul>
 <li>所有股票日收益率均值均近似为 0，呈现明显的尖峰厚尾分布；</li>
@@ -1038,22 +813,14 @@ for code in ret_stock.columns:
 </ul>
 <hr>
 
-            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
-            <script async type="text/javascript">
-/* From extension marp-team.marp-vscode */
-(()=>{var I=Object.defineProperty;var K=(f,u,_)=>u in f?I(f,u,{enumerable:!0,configurable:!0,writable:!0,value:_}):f[u]=_;var r=(f,u)=>I(f,"name",{value:u,configurable:!0});var w=(f,u,_)=>K(f,typeof u!="symbol"?u+"":u,_);(()=>{var f={32(S,E,h){S.exports=h(924)},924(S,E){"use strict";var h;h={value:!0};const b={h1:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:r(()=>HTMLSpanElement,"proto")},pre:{proto:r(()=>HTMLElement,"proto"),style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},q="data-marp-auto-scaling-wrapper",C="data-marp-auto-scaling-svg",O="data-marp-auto-scaling-container",j=class j extends HTMLElement{constructor(){super();w(this,"container");w(this,"containerSize");w(this,"containerObserver");w(this,"svg");w(this,"svgComputedStyle");w(this,"svgPreserveAspectRatio","xMinYMid meet");w(this,"wrapper");w(this,"wrapperSize");w(this,"wrapperObserver");const n=r(s=>([t])=>{const{width:i,height:o}=t.contentRect;this[s]={width:i,height:o},this.updateSVGRect()},"e");this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(n("containerSize")),this.wrapperObserver=new ResizeObserver((...s)=>{n("wrapperSize")(...s),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`
-<style>
-  svg[${C}] { display: block; width: 100%; height: auto; vertical-align: top; }
-  span[${O}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }
-</style>
-<div ${q}>
-  <svg part="svg" ${C}>
-    <foreignObject><span ${O}><slot></slot></span></foreignObject>
-  </svg>
-</div>
-    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${q}]`)??void 0;const n=this.svg;this.svg=this.wrapper?.querySelector(`svg[${C}]`)??void 0,this.svg!==n&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${O}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:n}=this;n&&(n.style.display="inline",requestAnimationFrame(()=>{n.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(n){const s=r(()=>{const t=(()=>{const i=n.getPropertyValue("--preserve-aspect-ratio");return i?i.trim():`x${(({textAlign:o,direction:d})=>{if(o.endsWith("left"))return"Min";if(o.endsWith("right"))return"Max";if(o==="start"||o==="end"){let m=d==="rtl";return o==="end"&&(m=!m),m?"Max":"Min"}return"Mid"})(n)}YMid meet`})();t!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=t,this.updateSVGRect()),n===this.svgComputedStyle&&requestAnimationFrame(s)},"t");s()}updateSVGRect(){let n=Math.ceil(this.containerSize?.width??0);const s=Math.ceil(this.containerSize?.height??0);this.dataset.downscaleOnly!==void 0&&(n=Math.max(n,this.wrapperSize?.width??0));const t=this.svg?.querySelector(":scope > foreignObject");if(t?.setAttribute("width",`${n}`),t?.setAttribute("height",`${s}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${n} ${s}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=n<=0||s<=0?"0":""),this.container){const i=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=i.startsWith("xmid")||i.startsWith("xmax")?"auto":"0",this.container.style.marginRight=i.startsWith("xmi")?"auto":"0"}}};r(j,"s");let k=j;const T=r((c,{attrs:v={},style:n})=>class extends c{constructor(...s){super(...s);for(const[t,i]of Object.entries(v))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(s){if(!(s instanceof Error&&s.name==="NotSupportedError"))throw s}return this.shadowRoot}_update(){const s=this._shadow();if(s){const t=n?`<style>:host { ${n} }</style>`:"";let i="<slot></slot>";const{autoScaling:o}=this.dataset;o!==void 0&&(i=`<marp-auto-scaling exportparts="svg:auto-scaling" ${o==="downscale-only"?"data-downscale-only":""}>${i}</marp-auto-scaling>`),s.innerHTML=t+i}}},"r");let L;const F=Symbol(),z=r(()=>L??(L=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),L),"l");let A;const a="marpitSVGPolyfill:setZoomFactor,",l=Symbol(),e=Symbol(),p=r(()=>{const c=navigator.vendor==="Apple Computer, Inc.",v=c?[H]:[],n={then:r(s=>(c?(async()=>{if(A===void 0){const t=document.createElement("canvas");t.width=10,t.height=10;const i=t.getContext("2d"),o=new Image(10,10),d=new Promise(m=>{o.addEventListener("load",()=>m())});o.crossOrigin="anonymous",o.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await d,i.drawImage(o,0,0),A=i.getImageData(5,5,1,1).data[3]<128}return A})().then(t=>{s?.(t?[H]:[])}):s?.([]),n),"then")};return Object.assign(v,n)},"p");let y,g;function H(c){const v=typeof c=="object"&&c.target||document,n=typeof c=="object"?c.zoom:c;window[e]||(Object.defineProperty(window,e,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:i})=>{if(i===window.origin)try{if(t&&typeof t=="string"&&t.startsWith(a)){const[,o]=t.split(","),d=Number.parseFloat(o);Number.isNaN(d)||(g=d)}}catch(o){console.error(o)}}));let s=!1;Array.from(v.querySelectorAll("svg[data-marpit-svg]"),t=>{var i,o,d,m;t.style.transform||(t.style.transform="translateZ(0)");const x=n||g||t.currentScale||1;y!==x&&(y=x,s=x);const W=t.getBoundingClientRect(),{length:Z}=t.children;for(let N=0;N<Z;N+=1){const $=t.children[N];if($.getScreenCTM){const M=$.getScreenCTM();if(M){const U=(o=(i=$.x)===null||i===void 0?void 0:i.baseVal.value)!==null&&o!==void 0?o:0,X=(m=(d=$.y)===null||d===void 0?void 0:d.baseVal.value)!==null&&m!==void 0?m:0,J=$.children.length;for(let P=0;P<J;P+=1){const G=$.children[P];if(G.tagName==="SECTION"){const{style:D}=G;D.transformOrigin||(D.transformOrigin=`${-U}px ${-X}px`),D.transform=`scale(${x}) matrix(${M.a}, ${M.b}, ${M.c}, ${M.d}, ${M.e-W.left}, ${M.f-W.top}) translateZ(0.0001px)`;break}}}}}}),s!==!1&&Array.from(v.querySelectorAll("iframe"),({contentWindow:t})=>{t?.postMessage(`${a}${s}`,window.origin==="null"?"*":window.origin)})}r(H,"v");function B({once:c=!1,target:v=document}={}){const n=(function(s=document){if(s[l])return s[l];let t=!0;const i=r(()=>{t=!1,delete s[l]},"i");Object.defineProperty(s,l,{configurable:!0,value:i});let o=[],d=!1;(async()=>{try{o=await p()}finally{d=!0}})();const m=r(()=>{for(const x of o)x({target:s});d&&o.length===0||t&&window.requestAnimationFrame(m)},"r");return m(),i})(v);return c?(n(),()=>{}):n}r(B,"w"),y=1,g=void 0;const Y=B,R=Symbol(),V=r((c=document)=>{if(typeof window>"u")throw new Error("Marp Core's browser script is valid only in browser context.");if(((t=document)=>{const i=window[F];i||customElements.define("marp-auto-scaling",k);for(const o of Object.keys(b)){const d=`marp-${o}`,m=b[o].proto();z()&&m!==HTMLElement?i||customElements.define(d,T(m,{style:b[o].style}),{extends:o}):(i||customElements.define(d,T(HTMLElement,b[o])),t.querySelectorAll(`${o}[is="${d}"]`).forEach(x=>{x.outerHTML=x.outerHTML.replace(new RegExp(`^<${o}`,"i"),`<${d}`).replace(new RegExp(`</${o}>$`,"i"),`</${d}>`)}))}window[F]=!0})(c),c[R])return c[R];const v=B({target:c}),n=r(()=>{v(),delete c[R]},"n"),s=Object.assign(n,{cleanup:n,update:r(()=>V(c),"update")});return Object.defineProperty(c,R,{configurable:!0,value:s}),s},"f");E.browser=V,h=V,h=Y}},u={};function _(S){var E=u[S];if(E!==void 0)return E.exports;var h=u[S]={exports:{}};return f[S](h,h.exports,_),h.exports}r(_,"__webpack_require__");var Q={};(()=>{"use strict";var S=_(32);const E="marp_vscode_content_section",h="data-marp-vscode-content-start-line",b="data-marp-vscode-content-end-line";function q(a){a.core.ruler.push(E,l=>{if(l.inlineMode)return;let e=null,p=0,y=0;for(const g of l.tokens)g.map&&(p=g.map[0],y=Math.max(y,...g.map)),g.type==="marpit_slide_open"&&(e&&(e.map&&e.attrSet(h,e.map[0]),e.attrSet(b,p-1)),e=g);e&&(e.map&&e.attrSet(h,e.map[0]),e.attrSet(b,y))})}r(q,"marpVSCodeContentSection");const C="marp-vscode.overflowTracker",O=r(a=>typeof a=="object"&&a!=null&&"type"in a&&a.type===C&&"overflowElements"in a&&Array.isArray(a.overflowElements),"isOverflowTrackerEvent"),A=class A{constructor(l){this.postMessage=l,this.delay=150,this.update()}update(){window.setTimeout(()=>this.detectOverflowElements(),this.delay)}cleanup(){}detectOverflowElements(){const l=[];for(const e of document.querySelectorAll(`section[${h}][${b}]`)){const p=e.scrollWidth-e.clientWidth,y=e.scrollHeight-e.clientHeight;if(p<=0&&y<=0)continue;const g=parseInt(e.getAttribute(h)||"",10),H=parseInt(e.getAttribute(b)||"",10);Number.isNaN(g)||Number.isNaN(H)||l.push({startLine:g,endLine:H})}this.postMessage(C,{overflowElements:l})}};r(A,"OverflowTracker");let k=A;function T(){let a;const l=window.cspAlerter?._messaging?.postMessage||window.styleLoadingMonitor?._poster?.postMessage,e=r(()=>{const p=document.getElementById("__marp-vscode");!!a!=!!p?(document.body.classList.toggle("marp-vscode",!!p),p?a={browser:(0,S.browser)(),overflowTracker:l?new k(l):void 0}:(a?.browser.cleanup(),a?.overflowTracker?.cleanup(),a=void 0)):(a?.browser.update(),a?.overflowTracker?.update()),a?(p&&L(p),F()):z()},"updateCallback");window.addEventListener("load",()=>window.setTimeout(e,100)),window.addEventListener("vscode.markdown.updateContent",e),e()}r(T,"preview");const L=r(a=>{a.querySelectorAll("[is]").forEach(l=>{if(l.nodeName.includes("-")||document.createElement(l.nodeName).constructor!==l.constructor)return;const{outerHTML:p}=l;l.outerHTML=p,console.debug("[marp-vscode] Custom element has been upgraded forcibly:",p.slice(0,p.indexOf(">")+1||void 0))})},"forceUpgradeCustomElements"),F=r(()=>{const a=document.querySelectorAll("style:not(#__marp-vscode-style,#_defaultStyles,[data-marp-vscode-body])"),l=document.querySelectorAll('link[rel="stylesheet"][href]:not([href*="marp-vscode"])');a.forEach(e=>{e.closest("#__marp-vscode")||(e.dataset.marpVscodeBody=e.textContent??"",e.textContent="")}),l.forEach(e=>{if(e.closest("#__marp-vscode"))return;const{href:p}=e;e.dataset.marpVscodeHref=p,e.removeAttribute("href")})},"removeStyles"),z=r(()=>{const a=document.querySelectorAll("style[data-marp-vscode-body]"),l=document.querySelectorAll("link[data-marp-vscode-href]");a.forEach(e=>{e.textContent=e.dataset.marpVscodeBody||"",delete e.dataset.marpVscodeBody}),l.forEach(e=>{e.href=e.dataset.marpVscodeHref||"",delete e.dataset.marpVscodeHref})},"restoreStyles");T()})()})();})();
-
-</script>
-
-        </body>
-        </html>
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
