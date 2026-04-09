@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&#x5206;&#x6790;&#x62a5;&#x544a;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+/* From extension marp-team.marp-vscode */
+#__marp-vscode {
+  all: revert;
+}
+
+/* Override VS Code default CSS rules reverting to initial
+   https://github.com/microsoft/vscode/blob/master/src/vs/workbench/contrib/webview/browser/pre/main.js#L53 */
+html:has(body.marp-vscode) {
+  padding: 0;
+}
+
+body.marp-vscode {
+  padding: 0;
+}
+
+body.marp-vscode img {
+  max-width: unset;
+  max-height: unset;
+}
+
+body.marp-vscode a,
+body.marp-vscode a:hover,
+body.marp-vscode code {
+  color: unset;
+}
+
+body.marp-vscode blockquote {
+  background: unset;
+  border-color: unset;
+}
+
+@media screen {
+  body.marp-vscode {
+    overflow-y: scroll;
+
+    /* stylelint-disable-next-line selector-class-pattern */
+    &.showEditorSelection {
+      --marp-vscode-highlight-color: rgb(255 255 255 / 40%);
+
+      &.vscode-light {
+        --marp-vscode-highlight-color: rgb(0 0 0 / 15%);
+      }
+
+      &.vscode-high-contrast {
+        --marp-vscode-highlight-color: rgb(255 160 0 / 70%);
+      }
+    }
+  }
+
+  #__marp-vscode [data-marp-vscode-slide-wrapper] {
+    margin: 20px;
+    position: relative;
+
+    &.code-active-line,
+    &:has(.code-active-line) {
+      &::before {
+        position: absolute;
+        content: '';
+        inset: -7px;
+        border: 3px solid var(--marp-vscode-highlight-color, transparent);
+        pointer-events: none;
+      }
+    }
+  }
+
+  #__marp-vscode svg[data-marpit-svg] {
+    box-shadow: 0 5px 10px rgb(0 0 0 / 25%);
+    display: block;
+    margin: 0;
+  }
+
+  /* Based on https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+  #code-csp-warning {
+    background-color: #444;
+    box-shadow: 1px 1px 1px rgb(0 0 0 / 25%);
+    color: white;
+    cursor: pointer;
+    font-family: sans-serif;
+    font-size: 12px;
+    line-height: 22px;
+    margin: 16px;
+    padding: 6px;
+    position: fixed;
+    right: 0;
+    text-align: center;
+    top: 0;
+    overflow-wrap: break-word;
+  }
+
+  #code-csp-warning:hover {
+    text-decoration: none;
+    background-color: #007acc;
+    box-shadow: 2px 2px 2px rgb(0 0 0 / 25%);
+  }
+}
+
+@media print {
+  body.marp-vscode #code-csp-warning {
+    display: none;
+  }
+}
+
+</style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="分析报告">分析报告</h1>
+<hr>
+<h2 id="一数据说明">一、数据说明</h2>
+<h3 id="11-样本选取">1.1 样本选取</h3>
+<h4 id="111-个股">1.1.1 个股</h4>
+<p>本文所选10只股票分别为：工商银行、招商银行、上汽集团、比亚迪、万科A、保利发展、贵州茅台、中国石油、中国联通和顺丰控股，共覆盖了银行、汽车、房地产、白酒、能源、通讯和物流共7个行业。数据覆盖 2020 年 1 月 1 日至 2026 年 4 月 5 日，频率为日度，数据来源为baostock。</p>
+<ul>
+<li><strong>工商银行</strong>：国内规模最大的国有商业银行，A股银行板块权重龙头，是A股市场最具代表性的防御性蓝筹股之一。</li>
+<li><strong>招商银行</strong>：国内股份制商业银行标杆，零售银行业务龙头，银行板块成长性标杆。</li>
+<li><strong>上汽集团</strong>：国内传统燃油车龙头，整车制造行业老牌领军企业。</li>
+<li><strong>比亚迪</strong>：全球新能源汽车绝对龙头，A股新能源赛道核心标杆。</li>
+<li><strong>万科A</strong>：国内房地产行业标杆企业，民营房企龙头，A股地产板块核心权重股。</li>
+<li><strong>保利发展</strong>：国内国有房企龙头，地产行业稳健性标杆，A股地产板块权重股。</li>
+<li><strong>贵州茅台</strong>：国内白酒行业绝对龙头，A股核心资产标杆，全球市值最高的白酒企业。</li>
+<li><strong>中国石油</strong>：国内油气行业绝对龙头，能源板块核心权重股，A股最大的央企之一。</li>
+<li><strong>中国联通</strong>：国内三大通信运营商之一，通信板块核心权重股，国企龙头。</li>
+<li><strong>顺丰控股</strong>：国内快递物流行业绝对龙头，A股物流板块核心标杆。</li>
+</ul>
+<h4 id="112-市场指数">1.1.2 市场指数</h4>
+<p>本文所选2个市场指数分别为沪深 300 指数和中证 500 指数，数据覆盖 2020 年 1 月 1 日至 2026 年 4 月 5 日，频率为日度，数据来源为baostock。</p>
+<ul>
+<li><strong>沪深 300</strong>：A股大盘蓝筹核心指数，由沪深两市市值最大、流动性最好的300只股票组成，是A股市场最具代表性的<strong>大盘宽基指数</strong>。</li>
+<li><strong>中证 500</strong>：A股中小盘成长核心指数，由沪深两市市值排名301-800的500只中小盘股票组成，是A股<strong>中小盘宽基指数</strong>的标杆。</li>
+</ul>
+<h4 id="113-宏观经济指标">1.1.3 宏观经济指标</h4>
+<p>本文所选2个宏观经济指标分别为 CPI 同比增速 和 M2 同比增速，数据覆盖 2020 年 1 月 1 日至 2026 年 4 月 5 日，频率为月度，数据来源为akshare。</p>
+<ul>
+<li><strong>CPI 同比增速</strong>：
+<ul>
+<li><strong>反映通货膨胀水平</strong>
+CPI 是衡量居民消费价格变动的核心指标，其同比增速直接体现<strong>通胀压力</strong>，是影响无风险利率、市场折现率和股票估值的关键变量。</li>
+<li><strong>影响央行货币政策</strong>
+通胀高低直接决定利率走向，而利率又会显著影响股市估值与资金成本，因此 CPI 是解释市场系统性风险不可或缺的变量。</li>
+<li><strong>与企业盈利密切相关</strong>
+通胀上升会影响企业成本、定价能力和实际收益，进而改变个股预期收益率，对 CAPM 中的风险与收益关系具有重要解释作用。</li>
+<li><strong>数据稳定、可得性强</strong>
+CPI 月度发布、时间序列长、缺失值少，适合与股票月度/日度收益率匹配，便于实证分析。</li>
+</ul>
+</li>
+<li><strong>M2 同比增速</strong>：
+<ul>
+<li><strong>衡量市场流动性松紧</strong>
+M2 是广义货币供应量，代表全社会资金总量。M2 增速直接反映<strong>市场流动性充裕程度</strong>，是驱动 A 股整体涨跌的核心宏观因素。</li>
+<li><strong>影响市场整体风险偏好</strong>
+流动性宽松通常推升资产价格、降低市场波动；流动性收紧则容易引发市场调整。因此 M2 能很好解释市场系统性风险（β）的变化。</li>
+<li><strong>与宏观经济周期高度相关</strong>
+M2 增速变化领先于经济景气度，可反映经济扩张或收缩趋势，有助于解释不同周期下个股收益差异。</li>
+<li><strong>数据规范、适合回归分析</strong>
+M2 为官方月度数据，时间序列连续稳定，适合加入多因素模型或作为控制变量，提升 CAPM 回归结果的可靠性。</li>
+</ul>
+</li>
+</ul>
+<h4 id="114-财务指标">1.1.4 财务指标</h4>
+<p>本文所选3个财务指标分别为 ROE 、净利润率和资产负债率，数据覆盖 2020 年 1 月 1 日至 2026 年 4 月 5 日，频率为年度，数据来源为baostock。</p>
+<ul>
+<li><strong>ROE</strong>：
+<ul>
+<li><strong>综合反映股东回报能力</strong>
+ROE 是企业为股东创造收益的核心指标，直接体现公司运用自有资本的效率，是价值投资与基本面研究中最具代表性的指标。</li>
+<li><strong>与股票长期收益高度相关</strong>
+学术与市场实证均表明，ROE 持续稳定的公司往往具备更强的超额收益能力，与 CAPM 模型中的 α 收益密切相关。</li>
+<li><strong>兼顾盈利与运营效率</strong>
+ROE 能综合反映企业盈利、运营与杠杆水平，适合作为整体盈利能力的代表。</li>
+<li><strong>数据通用性强、可比性高</strong>
+各行业均适用，便于在银行、地产、消费、汽车等不同行业个股之间进行对比。</li>
+</ul>
+</li>
+<li><strong>净利润率</strong>：
+<ul>
+<li><strong>衡量企业核心盈利质量</strong>
+净利润率反映每单位收入中最终能转化为净利润的比例，直接体现公司的<strong>成本控制能力、定价权与盈利纯度</strong>。</li>
+<li><strong>区分行业竞争格局差异</strong>
+高净利润率通常代表行业壁垒高、品牌力强（如贵州茅台）；低净利润率则反映行业竞争激烈（如汽车、物流），有助于解释个股波动与风险特征。</li>
+<li><strong>辅助判断业绩真实性与稳定性</strong>
+稳定的净利润率说明企业经营稳健，波动大则意味着盈利脆弱，可用于解释个股系统性风险（β）的差异。</li>
+</ul>
+</li>
+<li><strong>资产负债率</strong>：
+<ul>
+<li><strong>衡量企业财务杠杆与风险水平</strong>
+资产负债率反映企业负债占总资产的比重，是衡量<strong>财务风险、偿债压力、经营稳健性</strong>的关键指标。</li>
+<li><strong>直接影响个股系统性风险 β</strong>
+杠杆越高，企业对利率、经济周期越敏感，股价波动通常更大，β 系数更高，与 CAPM 风险逻辑高度契合。</li>
+<li><strong>行业特征差异明显</strong>
+银行、地产天然高杠杆，消费、科技相对低杠杆，使用该指标能合理区分不同行业的风险结构，使分析更贴合实际。</li>
+<li><strong>预警经营稳定性</strong>
+高负债企业在经济下行期更容易出现业绩下滑，可用于解释个股在市场下跌时期的风险表现。</li>
+</ul>
+</li>
+</ul>
+<h3 id="12-capm模型核心变量定义">1.2 CAPM模型核心变量定义</h3>
+<table>
+<thead>
+<tr>
+<th>变量符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">R_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>个股实际收益率</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">R_m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>市场组合收益率</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">R_f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>无风险收益率</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">R_i-R_f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>个股超额收益率（被解释变量）</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>m</mi></msub><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">R_m-R_f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></td>
+<td>市场超额收益率（解释变量）</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">β</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span></span></span></span></td>
+<td>系统性风险系数</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">α</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></td>
+<td>超额收益截距项</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="二数据清洗">二、数据清洗</h2>
+<p>清洗项目包括：缺失值检测、缺失值处理、日期格式统一、数据类型检查、重复值处理和离群值标注。</p>
+<ul>
+<li>缺失值检测。以万科 A（000002）股票为例,由表可知并无缺失值，且经测试，所下载的10只股票均无缺失值。原因是在下载时使用的日期已去除节假日及周末。</li>
+</ul>
+<pre><code># 1. 缺失值检测
+    # ======================
+    missing = pd.DataFrame({
+        &quot;列名&quot;: df.columns,
+        &quot;缺失数量&quot;: df.isna().sum().values,
+        &quot;缺失比例(%)&quot;: round(df.isna().mean().values * 100, 4)
+    })
+    missing.to_csv(report_path, index=False, encoding=&quot;utf-8-sig&quot;)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">列名</th>
+<th style="text-align:left">缺失数量</th>
+<th style="text-align:left">缺失比例(%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">date</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0.0</td>
+</tr>
+<tr>
+<td style="text-align:left">open</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0.0</td>
+</tr>
+<tr>
+<td style="text-align:left">high</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0.0</td>
+</tr>
+<tr>
+<td style="text-align:left">low</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0.0</td>
+</tr>
+<tr>
+<td style="text-align:left">close</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0.0</td>
+</tr>
+<tr>
+<td style="text-align:left">volume</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0.0</td>
+</tr>
+<tr>
+<td style="text-align:left">amount</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0.0</td>
+</tr>
+</tbody>
+</table>
+<pre><code> # 要求3：日期格式统一（datetime64 + 索引）
+    df[date_col] = pd.to_datetime(df[date_col], errors=&quot;coerce&quot;)
+    # 删除无效日期行
+    df = df.dropna(subset=[date_col])
+    # 设为索引并排序
+    df = df.set_index(date_col).sort_index()
+
+    
+    # 要求4：数据类型检查（数值型校验+转换）
+    for col in price_cols + [volume_col]:
+        if not pd.api.types.is_numeric_dtype(df[col]):
+            df[col] = pd.to_numeric(df[col], errors=&quot;coerce&quot;)
+            # 补全转换后产生的缺失值
+            if col in price_cols:
+                df[col] = df[col].ffill()
+            else:
+                df[col] = df[col].fillna(0)
+
+    
+    # 要求5：重复值处理（检测+删除+记录）
+    duplicate_count = df.duplicated().sum()
+    df = df.drop_duplicates(keep=&quot;first&quot;)
+
+    # 要求6：离群值标注（±20%涨跌幅）
+    df[&quot;daily_return&quot;] = df[&quot;close&quot;].pct_change()
+    df[&quot;is_extreme&quot;] = (df[&quot;daily_return&quot;] &gt; 0.2) | (df[&quot;daily_return&quot;] &lt; -0.2)
+    extreme_count = df[&quot;is_extreme&quot;].sum()
+
+
+</code></pre>
+<p>以万科A（000002）为例，以下是部分离群值标注结果。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right"></th>
+<th style="text-align:left">date</th>
+<th style="text-align:left">open</th>
+<th style="text-align:left">high</th>
+<th style="text-align:left">low</th>
+<th style="text-align:left">close</th>
+<th style="text-align:left">volume</th>
+<th style="text-align:left">amount</th>
+<th style="text-align:left">daily_return</th>
+<th style="text-align:left">is_extreme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:left">2020-01-02</td>
+<td style="text-align:left">32.8</td>
+<td style="text-align:left">33.6</td>
+<td style="text-align:left">32.51</td>
+<td style="text-align:left">32.56</td>
+<td style="text-align:left">101213040</td>
+<td style="text-align:left">3342373870.6</td>
+<td style="text-align:left"></td>
+<td style="text-align:left">False</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:left">2020-01-03</td>
+<td style="text-align:left">32.71</td>
+<td style="text-align:left">32.81</td>
+<td style="text-align:left">31.78</td>
+<td style="text-align:left">32.05</td>
+<td style="text-align:left">80553629</td>
+<td style="text-align:left">2584309903.29</td>
+<td style="text-align:left">-0.01566339066339084</td>
+<td style="text-align:left">False</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:left">2020-01-06</td>
+<td style="text-align:left">31.75</td>
+<td style="text-align:left">31.76</td>
+<td style="text-align:left">31.25</td>
+<td style="text-align:left">31.51</td>
+<td style="text-align:left">87684058</td>
+<td style="text-align:left">2761448649.61</td>
+<td style="text-align:left">-0.01684867394695777</td>
+<td style="text-align:left">False</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:left">2020-01-07</td>
+<td style="text-align:left">31.61</td>
+<td style="text-align:left">31.93</td>
+<td style="text-align:left">31.35</td>
+<td style="text-align:left">31.76</td>
+<td style="text-align:left">57793343</td>
+<td style="text-align:left">1827510871.94</td>
+<td style="text-align:left">0.007933989209774728</td>
+<td style="text-align:left">False</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:left">2020-01-08</td>
+<td style="text-align:left">31.3</td>
+<td style="text-align:left">31.77</td>
+<td style="text-align:left">31.05</td>
+<td style="text-align:left">31.68</td>
+<td style="text-align:left">52999684</td>
+<td style="text-align:left">1667143803.08</td>
+<td style="text-align:left">-0.0025188916876575096</td>
+<td style="text-align:left">False</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:left">2020-01-09</td>
+<td style="text-align:left">32.15</td>
+<td style="text-align:left">32.48</td>
+<td style="text-align:left">31.85</td>
+<td style="text-align:left">32.2</td>
+<td style="text-align:left">78373446</td>
+<td style="text-align:left">2519927706.82</td>
+<td style="text-align:left">0.016414141414141437</td>
+<td style="text-align:left">False</td>
+</tr>
+</tbody>
+</table>
+<p>所有股票的清洗结果展示：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">股票代码</th>
+<th style="text-align:left">清洗状态</th>
+<th style="text-align:left">重复行删除</th>
+<th style="text-align:left">极端值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">000002</td>
+<td style="text-align:left">清洗完成</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0</td>
+</tr>
+<tr>
+<td style="text-align:left">002352</td>
+<td style="text-align:left">清洗完成</td>
+<td style="text-align:left">2</td>
+<td style="text-align:left">0</td>
+</tr>
+<tr>
+<td style="text-align:left">002594</td>
+<td style="text-align:left">清洗完成</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">1</td>
+</tr>
+<tr>
+<td style="text-align:left">600036</td>
+<td style="text-align:left">清洗完成</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0</td>
+</tr>
+<tr>
+<td style="text-align:left">600048</td>
+<td style="text-align:left">清洗完成</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0</td>
+</tr>
+<tr>
+<td style="text-align:left">600050</td>
+<td style="text-align:left">清洗完成</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0</td>
+</tr>
+<tr>
+<td style="text-align:left">600104</td>
+<td style="text-align:left">清洗完成</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0</td>
+</tr>
+<tr>
+<td style="text-align:left">600519</td>
+<td style="text-align:left">清洗完成</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0</td>
+</tr>
+<tr>
+<td style="text-align:left">601398</td>
+<td style="text-align:left">清洗完成</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0</td>
+</tr>
+<tr>
+<td style="text-align:left">601857</td>
+<td style="text-align:left">清洗完成</td>
+<td style="text-align:left">0</td>
+<td style="text-align:left">0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三描述性统计">三、描述性统计</h2>
+<h3 id="31-统计指标展示">3.1 统计指标展示</h3>
+<p>在本节中共展示了10只股票的均值、波动率、偏度、峰度和最大回撤的各类指标，描述性统计结果展示如下：</p>
+<pre><code># 计算各项描述性统计指标
+# 1 年化均值 (日均值 × 252)
+annual_mean = ret_daily.mean() * 252
+
+# 2 年化波动率 (日标准差 × sqrt(252))
+annual_vol = ret_daily.std() * np.sqrt(252)
+
+# 3 偏度
+skewness = ret_daily.skew()
+
+# 4 峰度 (超额峰度=峰度-3，这里输出原始峰度)
+kurtosis = ret_daily.kurtosis()
+
+# 5 最大回撤
+def calc_max_drawdown(series):
+    # 计算累计净值 (初始净值=1)
+    cum = (1 + series).cumprod()
+    # 计算历史最高净值
+    running_max = cum.cummax()
+    # 计算回撤
+    drawdown = (cum - running_max) / running_max
+    # 最大回撤（取最小值，转为正数）
+    max_dd = drawdown.min()
+    return abs(max_dd)  # 返回正的最大回撤
+
+max_drawdown = ret_daily.apply(calc_max_drawdown)
+
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">股票代码</th>
+<th style="text-align:left">年化均值</th>
+<th style="text-align:left">年化波动率</th>
+<th style="text-align:left">偏度</th>
+<th style="text-align:left">峰度</th>
+<th style="text-align:left">最大回撤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">000002</td>
+<td style="text-align:left">-0.3569</td>
+<td style="text-align:left">0.3657</td>
+<td style="text-align:left">0.6275</td>
+<td style="text-align:left">3.2602</td>
+<td style="text-align:left">0.9205</td>
+</tr>
+<tr>
+<td style="text-align:left">002352</td>
+<td style="text-align:left">0.0006</td>
+<td style="text-align:left">0.3246</td>
+<td style="text-align:left">0.3814</td>
+<td style="text-align:left">3.5362</td>
+<td style="text-align:left">0.7637</td>
+</tr>
+<tr>
+<td style="text-align:left">002594</td>
+<td style="text-align:left">0.12</td>
+<td style="text-align:left">0.6262</td>
+<td style="text-align:left">-14.5209</td>
+<td style="text-align:left">410.4489</td>
+<td style="text-align:left">1.0878</td>
+</tr>
+<tr>
+<td style="text-align:left">600036</td>
+<td style="text-align:left">0.0022</td>
+<td style="text-align:left">0.2814</td>
+<td style="text-align:left">0.1879</td>
+<td style="text-align:left">3.1265</td>
+<td style="text-align:left">0.5895</td>
+</tr>
+<tr>
+<td style="text-align:left">600048</td>
+<td style="text-align:left">-0.1802</td>
+<td style="text-align:left">0.3633</td>
+<td style="text-align:left">0.533</td>
+<td style="text-align:left">3.2016</td>
+<td style="text-align:left">0.7874</td>
+</tr>
+<tr>
+<td style="text-align:left">600050</td>
+<td style="text-align:left">-0.0505</td>
+<td style="text-align:left">0.2908</td>
+<td style="text-align:left">0.9022</td>
+<td style="text-align:left">7.4463</td>
+<td style="text-align:left">0.4951</td>
+</tr>
+<tr>
+<td style="text-align:left">600104</td>
+<td style="text-align:left">-0.09</td>
+<td style="text-align:left">0.3194</td>
+<td style="text-align:left">0.312</td>
+<td style="text-align:left">5.1433</td>
+<td style="text-align:left">0.6421</td>
+</tr>
+<tr>
+<td style="text-align:left">600519</td>
+<td style="text-align:left">0.0427</td>
+<td style="text-align:left">0.2772</td>
+<td style="text-align:left">0.273</td>
+<td style="text-align:left">3.6009</td>
+<td style="text-align:left">0.5773</td>
+</tr>
+<tr>
+<td style="text-align:left">601398</td>
+<td style="text-align:left">0.038</td>
+<td style="text-align:left">0.1709</td>
+<td style="text-align:left">-0.0304</td>
+<td style="text-align:left">6.8032</td>
+<td style="text-align:left">0.346</td>
+</tr>
+<tr>
+<td style="text-align:left">601857</td>
+<td style="text-align:left">0.1236</td>
+<td style="text-align:left">0.2951</td>
+<td style="text-align:left">0.2154</td>
+<td style="text-align:left">4.976</td>
+<td style="text-align:left">0.361</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-统计结论">3.2 统计结论</h3>
+<p>依据上述描述性统计结果，我们可以得出以下结论。</p>
+<ul>
+<li>年化均值：年化均值体现的是年化收益分布，其中正收益标的有顺丰控股 (002352)、比亚迪 (002594)、招商银行 (600036)、贵州茅台 (600519)、工商银行 (601398)、中国石油 (601857)，其中 <strong>比亚迪 (0.12)、中国石油 (0.1236)</strong> 年化收益最高；负收益标的有万科 A (000002)、保利发展 (600048)、上汽集团 (600104)、中国联通 (600050)，其中 <strong>万科 A (-0.3569)、保利发展 (-0.1802)</strong> 两只地产股收益最差，大幅跑输市场。</li>
+<li>年化波动率和最大回撤：年化波动率和最大回撤都体现了该股票的风险表现。其中，高波动标的有比亚迪 (0.6262)、两只地产股 (0.3657/0.3633)，属于典型高风险、高弹性标的；低波动标的有工商银行 (0.1709)、贵州茅台 (0.2772)、招商银行 (0.2814)，属于低风险、稳收益标的。</li>
+<li>偏度和峰度：偏度和峰度体现了标的的分布特征，绝大多数标的符合正态分布，仅比亚迪存在极端异常。从偏度角度来看，除比亚迪 (-14.5209)、工商银行 (-0.0304) 外，其余标的偏度均为正，说明绝大多数股票收益率右偏，存在正向超额收益的概率更高；从峰度角度来看，除比亚迪 (410.4489)、工商银行 (6.8032)、中国联通 (7.4463) 外，其余标的峰度在 3-5 之间，符合金融数据的尖峰厚尾特征。总的来说，比亚迪的偏度 (-14.52)、峰度 (410.45) 严重偏离正常范围，说明其收益率分布存在极端负尾，受极端行情（如 2020 年疫情、行业政策）影响极大，是典型的高波动成长股特征。</li>
+</ul>
+<h3 id="33-可视化">3.3 可视化</h3>
+<pre><code>#归一化收盘价走势图
+plt.plot(norm_hs300.index, norm_hs300[&quot;hs300&quot;],
+         color=&quot;#999999&quot;, linewidth=2.8, alpha=0.9, label=&quot;沪深300&quot;)
+
+for industry, codes in industry_groups.items():
+    for code in codes:
+        stock_name = stock_info[code][&quot;name&quot;]
+        plt.plot(norm_close.index, norm_close[code],
+                 color=color_map[industry], linewidth=1.3, alpha=0.9,
+                 label=f&quot;{stock_name}({industry})&quot;)
+
+</code></pre>
+<p><img src="file:///d:\FinData\Proj_02\dshw-p01\output\fig1.png" alt="归一化收盘价走势图"></p>
+<p>（1）<strong>极端强势标的</strong>：比亚迪（002594，新能源汽车）</p>
+<ul>
+<li>走势完全独立于市场，归一化收盘价最高突破 8，涨幅远超其他所有标的，是本次样本中绝对的收益冠军；</li>
+<li>波动极大，2021 年、2025 年两次大幅冲高，2026 年初出现极端回撤，完全符合高弹性、高成长的新能源汽车龙头特征；</li>
+<li>走势与沪深 300（灰色线）相关性极低。</li>
+</ul>
+<p>（2）<strong>弱势标的</strong>：两只地产股（万科 A / 保利发展）</p>
+<ul>
+<li>归一化收盘价持续下行，从 1 跌至 0.2-0.3 区间，大幅跑输市场，是本次样本中收益最差的标的；</li>
+<li>走势与沪深 300 的相关性弱，反映了房地产行业受调控影响、持续下行的基本面，完全匹配其负年化收益的统计结果。</li>
+</ul>
+<p>（3）<strong>稳健标的</strong>：银行股（工商银行 / 招商银行）、贵州茅台（白酒）</p>
+<ul>
+<li>走势与沪深 300 高度同步，波动小、回撤低，归一化收盘价稳定在 1 附近，跑赢市场、收益稳健；</li>
+<li>完全符合防御性行业特征，需求稳定、受宏观经济影响小。</li>
+</ul>
+<pre><code>#日收益率分布图
+colors = plt.cm.Set3(np.linspace(0, 1, 10))
+
+fig, axes = plt.subplots(2, 5, figsize=(20, 8))
+axes = axes.flatten()
+
+for i, code in enumerate(ret.columns):
+    ax = axes[i]
+    data = ret[code].dropna()
+    
+    ax.hist(data, bins=30, density=True, alpha=0.7, color=colors[i], edgecolor=&quot;black&quot;)
+    
+    # 正态分布曲线
+    mu, std = stats.norm.fit(data)
+    x = np.linspace(data.min(), data.max(), 100)
+    ax.plot(x, stats.norm.pdf(x, mu, std), 'k', lw=2)
+    
+</code></pre>
+<p><img src="file:///d:\FinData\Proj_02\dshw-p01\output\fig2.png" alt="日收益率分布图">
+（1）整体分布特征</p>
+<ul>
+<li>均值特征：所有股票的日收益率均值（μ）都无限趋近于 0（范围在−0.0014 到 0.0012 之间），完全符合股票日收益率均值近似为 0的金融市场基本规律；</li>
+<li>分布形态：绝大多数股票的收益率分布呈现尖峰厚尾特征（直方图峰值高于正态拟合曲线，尾部更厚），这是金融收益率数据的标准特性，说明极端涨跌的概率高于正态分布假设；</li>
+<li>对称性：多数股票分布近似对称，仅少数标的存在轻微偏态，整体符合金融数据的分布预期。</li>
+</ul>
+<p>（2）波动率维度</p>
+<ul>
+<li>高波动率代表：比亚迪 (0.0273)、万科 A (0.0230)、保利发展 (0.0229)、顺丰控股 (0.0204)、上汽集团 (0.0201)。其特征体现为：直方图分布更宽，尾部更长，说明日收益率波动大、风险高，完全对应其周期性 / 成长行业的属性（新能源、地产、物流、汽车制造）；</li>
+<li>低波动率代表：工商银行 (0.0108)、贵州茅台 (0.0175)、招商银行 (0.0177)、中国联通 (0.0183)、中国石油 (0.0186)。其特征体现在：直方图分布更窄，峰值更高，说明日收益率波动小、风险低，完全对应其防御性行业的属性（银行、白酒、通信、石油石化）；</li>
+</ul>
+<pre><code>#收益率相关系数热力图
+corr = ret[sorted_codes].corr()
+
+plt.figure(figsize=(12, 10))
+sns.heatmap(corr, annot=True, cmap=&quot;coolwarm&quot;, fmt=&quot;.2f&quot;, linewidths=0.5,
+            xticklabels=labels, yticklabels=labels)
+
+</code></pre>
+<p><img src="file:///d:\FinData\Proj_02\dshw-p01\output\fig3.png" alt="收益率相关系数热力图"></p>
+<p>（1）同行业维度</p>
+<ul>
+<li>房地产板块（万科 A、保利发展）
+相关系数高达 0.81，是全样本相关性最高的组合；两只地产股同属房地产行业，受相同行业政策、宏观周期驱动，收益率走势高度同步，同行业内相关性极强。</li>
+<li>银行板块（招商银行、工商银行）
+相关系数为 0.50，相关性显著；两只银行股同属银行板块，受相同货币政策、市场系统性风险驱动，走势高度同步，符合权重股特征。</li>
+</ul>
+<p>（2）跨行业维度</p>
+<ul>
+<li>跨行业企业相关性较低。如比亚迪与工商银行 (0.02)、比亚迪与房地产股 (0.11/0.08)；可见，成长股（比亚迪）与防御性权重股（银行）、下行行业（地产）相关性极低，走势几乎独立；</li>
+</ul>
+<pre><code>#宏观指标与股市关系
+sns.regplot(
+    x=&quot;cpi&quot;, 
+    y=&quot;ret&quot;, 
+    data=data, 
+    color=&quot;#2f7be3&quot;, 
+    line_kws={&quot;color&quot;: &quot;#e74c3c&quot;},
+    scatter_kws={&quot;alpha&quot;: 0.7}
+)
+</code></pre>
+<p><img src="file:///d:\FinData\Proj_02\dshw-p01\output\capm_beta_plot.png" alt="宏观指标与股市关系"></p>
+<ul>
+<li>相关系数 (r) = -0.0463：数值无限接近 0，说明两者之间几乎不存在线性相关关系；</li>
+<li>p 值 = 0.6976：远大于常用的显著性水平 0.05，说明相关系数在统计上显著不成立。</li>
+<li>结论：在本次样本区间内，CPI 同比增速的变化无法解释或预测沪深 300 的月度收益率走势。</li>
+</ul>
+<hr>
+<h2 id="四模型构建与回归分析">四、模型构建与回归分析</h2>
+<h3 id="41-capm模型公式">4.1 CAPM模型公式</h3>
+<p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo stretchy="false">(</mo><msub><mi>R</mi><mi>m</mi></msub><mo>−</mo><msub><mi>R</mi><mi>f</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">R_i - R_f = \alpha + \beta (R_m - R_f) + \varepsilon
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span></p>
+<h3 id="42-回归结果">4.2 回归结果</h3>
+<pre><code>results = []
+for code in ret_stock.columns:
+    # 被解释变量：个股超额收益率（Series）
+    y = excess_stock[code]
+    # 解释变量：市场超额收益率（加常数项，维度完全匹配）
+    X = sm.add_constant(excess_m)
+    # OLS回归（绝对不报错）
+    model = sm.OLS(y, X).fit()
+    
+    # 提取关键指标
+    alpha = model.params[&quot;const&quot;]
+    beta = model.params[excess_m.name]  # 用Series名，彻底解决列名问题
+    p_alpha = model.pvalues[&quot;const&quot;]
+    r2 = model.rsquared
+    # 95%置信区间
+    ci_beta = model.conf_int().loc[excess_m.name]
+    ci_low, ci_high = ci_beta[0], ci_beta[1]
+    
+    # 保存结果
+    results.append({
+        &quot;股票代码&quot;: code,
+        &quot;股票名称&quot;: stock_info[code][&quot;name&quot;],
+        &quot;行业&quot;: stock_info[code][&quot;industry&quot;],
+        &quot;α&quot;: round(alpha, 6),
+        &quot;α_p值&quot;: round(p_alpha, 4),
+        &quot;β&quot;: round(beta, 4),
+        &quot;β_95%CI&quot;: f&quot;[{round(ci_low,4)}, {round(ci_high,4)}]&quot;,
+        &quot;R²&quot;: round(r2, 4)
+    })
+
+</code></pre>
+<p>回归结果如下：</p>
+<table>
+<thead>
+<tr>
+<th>股票代码</th>
+<th>股票名称</th>
+<th>α</th>
+<th>α p值</th>
+<th>β</th>
+<th>β 95%CI</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>000002</td>
+<td>万科A</td>
+<td>-0.001461</td>
+<td>0.0041</td>
+<td>0.9984</td>
+<td>[0.9145, 1.0824]</td>
+<td>0.2647</td>
+</tr>
+<tr>
+<td>002352</td>
+<td>顺丰控股</td>
+<td>-0.000040</td>
+<td>0.9182</td>
+<td>0.8711</td>
+<td>[0.7961, 0.9461]</td>
+<td>0.2558</td>
+</tr>
+<tr>
+<td>002594</td>
+<td>比亚迪</td>
+<td>0.000441</td>
+<td>0.6385</td>
+<td>1.2614</td>
+<td>[1.1063, 1.4165]</td>
+<td>0.1441</td>
+</tr>
+<tr>
+<td>600036</td>
+<td>招商银行</td>
+<td>-0.000039</td>
+<td>0.9145</td>
+<td>0.9043</td>
+<td>[0.8443, 0.9642]</td>
+<td>0.3668</td>
+</tr>
+<tr>
+<td>600048</td>
+<td>保利发展</td>
+<td>-0.000765</td>
+<td>0.1479</td>
+<td>0.8500</td>
+<td>[0.7627, 0.9373]</td>
+<td>0.1944</td>
+</tr>
+<tr>
+<td>600050</td>
+<td>中国联通</td>
+<td>-0.000255</td>
+<td>0.5417</td>
+<td>0.7147</td>
+<td>[0.6457, 0.7837]</td>
+<td>0.2145</td>
+</tr>
+<tr>
+<td>600104</td>
+<td>上汽集团</td>
+<td>-0.000407</td>
+<td>0.3632</td>
+<td>0.8533</td>
+<td>[0.7794, 0.9272]</td>
+<td>0.2535</td>
+</tr>
+<tr>
+<td>600519</td>
+<td>贵州茅台</td>
+<td>0.000124</td>
+<td>0.7120</td>
+<td>0.9760</td>
+<td>[0.9204, 1.0315]</td>
+<td>0.4402</td>
+</tr>
+<tr>
+<td>601398</td>
+<td>工商银行</td>
+<td>0.000079</td>
+<td>0.7680</td>
+<td>0.2227</td>
+<td>[0.1783, 0.2671]</td>
+<td>0.0603</td>
+</tr>
+<tr>
+<td>601857</td>
+<td>中国石油</td>
+<td>0.000427</td>
+<td>0.3494</td>
+<td>0.4638</td>
+<td>[0.3883, 0.5392]</td>
+<td>0.0877</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-结果解读">4.3 结果解读</h3>
+<p>（1）超额收益 α 整体不显著</p>
+<ul>
+<li>绝大多数股票的 α p 值均大于 0.05，说明无法拒绝 α = 0 的原假设；</li>
+<li>只有万科 A（000002）的 α 在统计上显著为负，其余标的均未获得显著的超额收益；</li>
+<li>整体表明样本期内个股收益基本可以被市场收益解释，不存在持续稳定的超额收益。</li>
+</ul>
+<p>（2）β 系数显著区分行业风险特征</p>
+<ul>
+<li>高 β 标的（β&gt;1）：比亚迪（1.2614）、万科 A（0.9984）、贵州茅台（0.9760）接近或高于市场整体波动水平，属于高弹性、高风险品种；</li>
+<li>低 β 标的（β&lt;1）：工商银行（0.2227）、中国石油（0.4638）、中国联通（0.7147）等显著小于 1，表现为防御性、低波动特征；</li>
+<li>银行、能源、通信行业 β 普遍偏低，符合防御性行业属性；新能源汽车、地产 β 偏高，符合周期 / 成长行业特征。</li>
+</ul>
+<p>（3）模型解释力 R² 差异巨大</p>
+<ul>
+<li>高 R²：贵州茅台（0.4402）、招商银行（0.3668）、万科 A（0.2647）等，收益较多由市场波动解释，非系统性风险较低；</li>
+<li>低 R²：工商银行（0.0603）、中国石油（0.0877）、比亚迪（0.1441），市场收益仅能解释很少部分波动，个股 / 行业自身因素影响更强；</li>
+<li>比亚迪 R² 最低，说明其收益高度依赖行业景气、政策等非市场因素，与前面描述性统计的极端波动一致。</li>
+</ul>
+<hr>
+<h2 id="五结论">五、结论</h2>
+<p>（1）收益率分布符合金融典型特征：尖峰厚尾、均值近零。</p>
+<ul>
+<li>所有股票日收益率均值均近似为 0，呈现明显的尖峰厚尾分布；</li>
+<li>成长股如比亚迪波动最大、尾部风险最突出，分布偏离正态程度最高；</li>
+<li>银行股波动最小、收益最稳定，分布更集中。</li>
+</ul>
+<p>（2）相关性结构呈现明显的行业聚类效应</p>
+<ul>
+<li>同行业标的（如万科 A 与保利发展、招商银行与工商银行）收益率相关性显著更高；</li>
+<li>成长股与防御股之间相关性极低，具备良好的风险分散效果；</li>
+<li>比亚迪与多数标的相关性接近零，收益独立性最强。</li>
+</ul>
+<p>（3）CAPM 模型有效揭示个股系统性风险差异</p>
+<ul>
+<li>所有标的 β 系数均显著不为 0，市场因子对收益驱动明显；</li>
+<li>成长 / 周期行业 β&gt;1，高弹性高风险；防御行业 β&lt;1，低波动稳健；</li>
+<li>模型拟合优度 R² 差异巨大，权重蓝筹股 R² 更高，成长与公用事业股 R² 较低，受非市场因素影响更强；</li>
+<li>绝大多数标的 α 不显著，说明难以持续获得稳定超额收益。</li>
+</ul>
+<hr>
+
+            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
+            <script async type="text/javascript">
+/* From extension marp-team.marp-vscode */
+(()=>{var I=Object.defineProperty;var K=(f,u,_)=>u in f?I(f,u,{enumerable:!0,configurable:!0,writable:!0,value:_}):f[u]=_;var r=(f,u)=>I(f,"name",{value:u,configurable:!0});var w=(f,u,_)=>K(f,typeof u!="symbol"?u+"":u,_);(()=>{var f={32(S,E,h){S.exports=h(924)},924(S,E){"use strict";var h;h={value:!0};const b={h1:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:r(()=>HTMLHeadingElement,"proto"),attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:r(()=>HTMLSpanElement,"proto")},pre:{proto:r(()=>HTMLElement,"proto"),style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},q="data-marp-auto-scaling-wrapper",C="data-marp-auto-scaling-svg",O="data-marp-auto-scaling-container",j=class j extends HTMLElement{constructor(){super();w(this,"container");w(this,"containerSize");w(this,"containerObserver");w(this,"svg");w(this,"svgComputedStyle");w(this,"svgPreserveAspectRatio","xMinYMid meet");w(this,"wrapper");w(this,"wrapperSize");w(this,"wrapperObserver");const n=r(s=>([t])=>{const{width:i,height:o}=t.contentRect;this[s]={width:i,height:o},this.updateSVGRect()},"e");this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(n("containerSize")),this.wrapperObserver=new ResizeObserver((...s)=>{n("wrapperSize")(...s),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`
+<style>
+  svg[${C}] { display: block; width: 100%; height: auto; vertical-align: top; }
+  span[${O}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }
+</style>
+<div ${q}>
+  <svg part="svg" ${C}>
+    <foreignObject><span ${O}><slot></slot></span></foreignObject>
+  </svg>
+</div>
+    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${q}]`)??void 0;const n=this.svg;this.svg=this.wrapper?.querySelector(`svg[${C}]`)??void 0,this.svg!==n&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${O}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:n}=this;n&&(n.style.display="inline",requestAnimationFrame(()=>{n.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(n){const s=r(()=>{const t=(()=>{const i=n.getPropertyValue("--preserve-aspect-ratio");return i?i.trim():`x${(({textAlign:o,direction:d})=>{if(o.endsWith("left"))return"Min";if(o.endsWith("right"))return"Max";if(o==="start"||o==="end"){let m=d==="rtl";return o==="end"&&(m=!m),m?"Max":"Min"}return"Mid"})(n)}YMid meet`})();t!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=t,this.updateSVGRect()),n===this.svgComputedStyle&&requestAnimationFrame(s)},"t");s()}updateSVGRect(){let n=Math.ceil(this.containerSize?.width??0);const s=Math.ceil(this.containerSize?.height??0);this.dataset.downscaleOnly!==void 0&&(n=Math.max(n,this.wrapperSize?.width??0));const t=this.svg?.querySelector(":scope > foreignObject");if(t?.setAttribute("width",`${n}`),t?.setAttribute("height",`${s}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${n} ${s}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=n<=0||s<=0?"0":""),this.container){const i=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=i.startsWith("xmid")||i.startsWith("xmax")?"auto":"0",this.container.style.marginRight=i.startsWith("xmi")?"auto":"0"}}};r(j,"s");let k=j;const T=r((c,{attrs:v={},style:n})=>class extends c{constructor(...s){super(...s);for(const[t,i]of Object.entries(v))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(s){if(!(s instanceof Error&&s.name==="NotSupportedError"))throw s}return this.shadowRoot}_update(){const s=this._shadow();if(s){const t=n?`<style>:host { ${n} }</style>`:"";let i="<slot></slot>";const{autoScaling:o}=this.dataset;o!==void 0&&(i=`<marp-auto-scaling exportparts="svg:auto-scaling" ${o==="downscale-only"?"data-downscale-only":""}>${i}</marp-auto-scaling>`),s.innerHTML=t+i}}},"r");let L;const F=Symbol(),z=r(()=>L??(L=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),L),"l");let A;const a="marpitSVGPolyfill:setZoomFactor,",l=Symbol(),e=Symbol(),p=r(()=>{const c=navigator.vendor==="Apple Computer, Inc.",v=c?[H]:[],n={then:r(s=>(c?(async()=>{if(A===void 0){const t=document.createElement("canvas");t.width=10,t.height=10;const i=t.getContext("2d"),o=new Image(10,10),d=new Promise(m=>{o.addEventListener("load",()=>m())});o.crossOrigin="anonymous",o.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await d,i.drawImage(o,0,0),A=i.getImageData(5,5,1,1).data[3]<128}return A})().then(t=>{s?.(t?[H]:[])}):s?.([]),n),"then")};return Object.assign(v,n)},"p");let y,g;function H(c){const v=typeof c=="object"&&c.target||document,n=typeof c=="object"?c.zoom:c;window[e]||(Object.defineProperty(window,e,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:i})=>{if(i===window.origin)try{if(t&&typeof t=="string"&&t.startsWith(a)){const[,o]=t.split(","),d=Number.parseFloat(o);Number.isNaN(d)||(g=d)}}catch(o){console.error(o)}}));let s=!1;Array.from(v.querySelectorAll("svg[data-marpit-svg]"),t=>{var i,o,d,m;t.style.transform||(t.style.transform="translateZ(0)");const x=n||g||t.currentScale||1;y!==x&&(y=x,s=x);const W=t.getBoundingClientRect(),{length:Z}=t.children;for(let N=0;N<Z;N+=1){const $=t.children[N];if($.getScreenCTM){const M=$.getScreenCTM();if(M){const U=(o=(i=$.x)===null||i===void 0?void 0:i.baseVal.value)!==null&&o!==void 0?o:0,X=(m=(d=$.y)===null||d===void 0?void 0:d.baseVal.value)!==null&&m!==void 0?m:0,J=$.children.length;for(let P=0;P<J;P+=1){const G=$.children[P];if(G.tagName==="SECTION"){const{style:D}=G;D.transformOrigin||(D.transformOrigin=`${-U}px ${-X}px`),D.transform=`scale(${x}) matrix(${M.a}, ${M.b}, ${M.c}, ${M.d}, ${M.e-W.left}, ${M.f-W.top}) translateZ(0.0001px)`;break}}}}}}),s!==!1&&Array.from(v.querySelectorAll("iframe"),({contentWindow:t})=>{t?.postMessage(`${a}${s}`,window.origin==="null"?"*":window.origin)})}r(H,"v");function B({once:c=!1,target:v=document}={}){const n=(function(s=document){if(s[l])return s[l];let t=!0;const i=r(()=>{t=!1,delete s[l]},"i");Object.defineProperty(s,l,{configurable:!0,value:i});let o=[],d=!1;(async()=>{try{o=await p()}finally{d=!0}})();const m=r(()=>{for(const x of o)x({target:s});d&&o.length===0||t&&window.requestAnimationFrame(m)},"r");return m(),i})(v);return c?(n(),()=>{}):n}r(B,"w"),y=1,g=void 0;const Y=B,R=Symbol(),V=r((c=document)=>{if(typeof window>"u")throw new Error("Marp Core's browser script is valid only in browser context.");if(((t=document)=>{const i=window[F];i||customElements.define("marp-auto-scaling",k);for(const o of Object.keys(b)){const d=`marp-${o}`,m=b[o].proto();z()&&m!==HTMLElement?i||customElements.define(d,T(m,{style:b[o].style}),{extends:o}):(i||customElements.define(d,T(HTMLElement,b[o])),t.querySelectorAll(`${o}[is="${d}"]`).forEach(x=>{x.outerHTML=x.outerHTML.replace(new RegExp(`^<${o}`,"i"),`<${d}`).replace(new RegExp(`</${o}>$`,"i"),`</${d}>`)}))}window[F]=!0})(c),c[R])return c[R];const v=B({target:c}),n=r(()=>{v(),delete c[R]},"n"),s=Object.assign(n,{cleanup:n,update:r(()=>V(c),"update")});return Object.defineProperty(c,R,{configurable:!0,value:s}),s},"f");E.browser=V,h=V,h=Y}},u={};function _(S){var E=u[S];if(E!==void 0)return E.exports;var h=u[S]={exports:{}};return f[S](h,h.exports,_),h.exports}r(_,"__webpack_require__");var Q={};(()=>{"use strict";var S=_(32);const E="marp_vscode_content_section",h="data-marp-vscode-content-start-line",b="data-marp-vscode-content-end-line";function q(a){a.core.ruler.push(E,l=>{if(l.inlineMode)return;let e=null,p=0,y=0;for(const g of l.tokens)g.map&&(p=g.map[0],y=Math.max(y,...g.map)),g.type==="marpit_slide_open"&&(e&&(e.map&&e.attrSet(h,e.map[0]),e.attrSet(b,p-1)),e=g);e&&(e.map&&e.attrSet(h,e.map[0]),e.attrSet(b,y))})}r(q,"marpVSCodeContentSection");const C="marp-vscode.overflowTracker",O=r(a=>typeof a=="object"&&a!=null&&"type"in a&&a.type===C&&"overflowElements"in a&&Array.isArray(a.overflowElements),"isOverflowTrackerEvent"),A=class A{constructor(l){this.postMessage=l,this.delay=150,this.update()}update(){window.setTimeout(()=>this.detectOverflowElements(),this.delay)}cleanup(){}detectOverflowElements(){const l=[];for(const e of document.querySelectorAll(`section[${h}][${b}]`)){const p=e.scrollWidth-e.clientWidth,y=e.scrollHeight-e.clientHeight;if(p<=0&&y<=0)continue;const g=parseInt(e.getAttribute(h)||"",10),H=parseInt(e.getAttribute(b)||"",10);Number.isNaN(g)||Number.isNaN(H)||l.push({startLine:g,endLine:H})}this.postMessage(C,{overflowElements:l})}};r(A,"OverflowTracker");let k=A;function T(){let a;const l=window.cspAlerter?._messaging?.postMessage||window.styleLoadingMonitor?._poster?.postMessage,e=r(()=>{const p=document.getElementById("__marp-vscode");!!a!=!!p?(document.body.classList.toggle("marp-vscode",!!p),p?a={browser:(0,S.browser)(),overflowTracker:l?new k(l):void 0}:(a?.browser.cleanup(),a?.overflowTracker?.cleanup(),a=void 0)):(a?.browser.update(),a?.overflowTracker?.update()),a?(p&&L(p),F()):z()},"updateCallback");window.addEventListener("load",()=>window.setTimeout(e,100)),window.addEventListener("vscode.markdown.updateContent",e),e()}r(T,"preview");const L=r(a=>{a.querySelectorAll("[is]").forEach(l=>{if(l.nodeName.includes("-")||document.createElement(l.nodeName).constructor!==l.constructor)return;const{outerHTML:p}=l;l.outerHTML=p,console.debug("[marp-vscode] Custom element has been upgraded forcibly:",p.slice(0,p.indexOf(">")+1||void 0))})},"forceUpgradeCustomElements"),F=r(()=>{const a=document.querySelectorAll("style:not(#__marp-vscode-style,#_defaultStyles,[data-marp-vscode-body])"),l=document.querySelectorAll('link[rel="stylesheet"][href]:not([href*="marp-vscode"])');a.forEach(e=>{e.closest("#__marp-vscode")||(e.dataset.marpVscodeBody=e.textContent??"",e.textContent="")}),l.forEach(e=>{if(e.closest("#__marp-vscode"))return;const{href:p}=e;e.dataset.marpVscodeHref=p,e.removeAttribute("href")})},"removeStyles"),z=r(()=>{const a=document.querySelectorAll("style[data-marp-vscode-body]"),l=document.querySelectorAll("link[data-marp-vscode-href]");a.forEach(e=>{e.textContent=e.dataset.marpVscodeBody||"",delete e.dataset.marpVscodeBody}),l.forEach(e=>{e.href=e.dataset.marpVscodeHref||"",delete e.dataset.marpVscodeHref})},"restoreStyles");T()})()})();})();
+
+</script>
+
+        </body>
+        </html>
